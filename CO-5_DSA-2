@@ -1,0 +1,108 @@
+import java.util.ArrayList;
+import java.util.Collections;
+
+class Document {
+
+    int id;
+    String name;
+    String owner;
+
+    Document(int id, String name, String owner) {
+        this.id = id;
+        this.name = name;
+        this.owner = owner;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        ArrayList<Document> docs = new ArrayList<>();
+
+        docs.add(
+                new Document(
+                        105,
+                        "Invoice.pdf",
+                        "David"));
+
+        docs.add(
+                new Document(
+                        101,
+                        "Resume.pdf",
+                        "John"));
+
+        docs.add(
+                new Document(
+                        103,
+                        "ProjectReport.pdf",
+                        "Alice"));
+
+        // Sorting by Document ID
+        Collections.sort(
+                docs,
+                (a, b) -> a.id - b.id
+        );
+
+        System.out.println(
+                "Document Records in Sorted Order:\n"
+        );
+
+        for (Document d : docs) {
+
+            System.out.println(
+                    "Document ID: " + d.id
+            );
+
+            System.out.println(
+                    "Document Name: " + d.name
+            );
+
+            System.out.println(
+                    "Owner Name: " + d.owner
+            );
+
+            System.out.println();
+        }
+
+        int searchID = 103;
+
+        System.out.println(
+                "Searching for Document ID "
+                        + searchID
+        );
+
+        boolean found = false;
+
+        for (Document d : docs) {
+
+            if (d.id == searchID) {
+
+                found = true;
+
+                System.out.println(
+                        "\nDocument Found:\n"
+                );
+
+                System.out.println(
+                        d.name
+                                + " by "
+                                + d.owner
+                );
+
+                break;
+            }
+        }
+
+        if (!found) {
+
+            System.out.println(
+                    "\nDocument Not Found"
+            );
+        }
+
+        System.out.println(
+                "\n=== Code Execution Successful ==="
+        );
+    }
+}
